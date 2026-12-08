@@ -34,7 +34,7 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/web-app:latest
 
-   deploy-to-ec2:
+     deploy-to-ec2:
     needs: build-and-push-docker
     runs-on: ubuntu-latest
     steps:
@@ -42,8 +42,9 @@ jobs:
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.EC2_HOST }}
-          username: ec2-user  # <--- UPDATE THIS EXACT LINE TO ec2-user 🚀
+          username: root  # <--- SET THIS TO root 🚀
           key: ${{ secrets.EC2_SSH_KEY }}
+
 
           script: |
             echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
